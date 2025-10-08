@@ -1,0 +1,13 @@
+<div class="map-container">
+  <div class="map">
+    @for (row of grid; track row; let y = $index) {
+      <div class="row">
+        @for (cell of row; track cell; let x = $index) {
+          <div class="cell">
+            <img class="tile" [src]="cell.tile" alt="tile"/>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

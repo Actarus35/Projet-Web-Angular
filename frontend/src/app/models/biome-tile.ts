@@ -1,26 +1,32 @@
 import { Tile } from "./tile";
 
-export type BiomeType = {
-  type: 'plain' | 'tree' | 'water';
-  img: string
-}
+export class BiomeTile extends Tile{
 
-export const PlainType: BiomeType = { type: 'plain', img: '/plain.svg' }
-export const TreeType: BiomeType = { type: 'tree', img: '/tree.svg' }
-export const WaterType: BiomeType = { type: 'water', img: '/water.svg' }
-
-export const BIOMES: BiomeType[] = [ PlainType, TreeType, WaterType ]
-
-// export const BIOMES: BiomeType[] = [
-//   { type: 'plain', img: '/plain.svg' },
-//   { type: 'tree', img: '/tree.svg' },
-//   { type: 'water', img: '/water.svg' }
-// ];
-
-export class BiomeTile extends Tile<BiomeType>{
-
-  constructor(value: BiomeType, x: number, y: number) {
-    super(value, x, y);
+  constructor(type: string, img: string, x: number, y: number) {
+    super(type, img, x, y);
   }
 
 }
+
+export class PlainTile extends BiomeTile {
+
+  constructor(x:number, y: number) {
+    super('plain', '/plain.svg', x, y);
+  }
+}
+
+export class TreeTile extends BiomeTile {
+
+  constructor(x:number, y: number) {
+    super('tree', '/tree.svg', x, y);
+  }
+}
+
+export class WaterTile extends BiomeTile {
+
+  constructor(x:number, y: number) {
+    super('water', '/water.svg', x, y);
+  }
+}
+
+export const BIOMES = [PlainTile, TreeTile, WaterTile];

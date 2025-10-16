@@ -1,18 +1,13 @@
-import { AnimalType } from "./animal-tile";
-import { BiomeType } from "./biome-tile";
-
-export type TileType = AnimalType | BiomeType;
-
-export abstract class Tile<T extends TileType> {
+export abstract class Tile {
 
   protected type: string;
   protected img: string;
   protected x: number;
   protected y: number;
 
-  constructor(public value: T, x: number, y: number) {
-    this.type = value.type;
-    this.img = value.img;
+  constructor(type: string, img: string, x: number, y: number) {
+    this.type = type;
+    this.img = img;
     this.x = x;
     this.y = y;
   }

@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { Tile, TileType } from '../../models/tile';
-import { BIOMES, BiomeTile } from '../../models/biome-tile';
+import { Tile } from '../../models/tile';
+import { BIOMES } from '../../models/biome-tile';
 // import { ANIMALS, AnimalType } from '../../models/animal-tile';
 
 @Component({
@@ -13,11 +13,11 @@ import { BIOMES, BiomeTile } from '../../models/biome-tile';
 })
 export class Map {
 
-  tiles: Array<Tile<TileType>>;
-  grid: Tile<TileType>[][] = [];
+  tiles: Array<Tile>;
+  grid: Tile[][] = [];
 
   constructor() {
-    this.tiles = new Array<Tile<TileType>>(64); //initialisation du tableau tiles
+    this.tiles = new Array<Tile>(64); //initialisation du tableau tiles
     this.genGrid(); //Génération de la map
   }
 
@@ -29,12 +29,12 @@ export class Map {
     //Construction des colonnes
     for(let y = 0; y < rowLenghts.length; y++) {
       const length = rowLenghts[y];
-      const row: Tile<TileType>[] = [];
+      const row: Tile[] = [];
 
       //Construction des lignes
       for(let x = 0; x < length; x++) {
-        const randomBiome = BIOMES[Math.floor(Math.random() * BIOMES.length)]; //Logique aléatoire pour chaque tuile
-        const tile = new BiomeTile(randomBiome, x, y);
+        const Biome = BIOMES[Math.floor(Math.random() * BIOMES.length)]; //Logique aléatoire pour chaque tuile
+        const tile = new Biome(x, y);
         row.push(tile); //Ajout de la tile à la ligne
         this.tiles.push(tile); //Ajout de la tile créée dans le tableau "tiles"
         tileIndex++;
@@ -45,8 +45,8 @@ export class Map {
   }
 
   //Test des coordonnées
-  onTileClick(cell: Tile<TileType>) {
-    console.log('Tile clicked at:', cell.getX(), cell.getY());
+  onTileClick(tile: Tile) {
+    console.log('Tile clicked at:', tile.getX(), tile.getY());
   }
 
 }

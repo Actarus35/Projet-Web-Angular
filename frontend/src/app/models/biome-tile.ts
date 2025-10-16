@@ -5,16 +5,22 @@ export type BiomeType = {
   img: string
 }
 
-export const BIOMES: BiomeType[] = [
-  { type: 'plain', img: '/plain.svg' },
-  { type: 'tree', img: '/tree.svg' },
-  { type: 'water', img: '/water.svg' }
-];
+export const PlainType: BiomeType = { type: 'plain', img: '/plain.svg' }
+export const TreeType: BiomeType = { type: 'tree', img: '/tree.svg' }
+export const WaterType: BiomeType = { type: 'water', img: '/water.svg' }
+
+export const BIOMES: BiomeType[] = [ PlainType, TreeType, WaterType ]
+
+// export const BIOMES: BiomeType[] = [
+//   { type: 'plain', img: '/plain.svg' },
+//   { type: 'tree', img: '/tree.svg' },
+//   { type: 'water', img: '/water.svg' }
+// ];
 
 export class BiomeTile extends Tile<BiomeType>{
 
-  constructor(value: BiomeType) {
-    super(value);
+  constructor(value: BiomeType, x: number, y: number) {
+    super(value, x, y);
   }
 
 }

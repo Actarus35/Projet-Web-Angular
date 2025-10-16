@@ -14,41 +14,39 @@ import { BIOMES, BiomeTile } from '../../models/biome-tile';
 export class Map {
 
   tiles: Array<Tile<TileType>>;
-  grid: { tile: string }[][] = [];
+  grid: Tile<TileType>[][] = [];
 
   constructor() {
-    this.tiles = new Array<Tile<TileType>>(64);
-    this.genTiles();
-    this.genGrid();
+    this.tiles = new Array<Tile<TileType>>(64); //initialisation du tableau tiles
+    this.genGrid(); //Génération de la map
   }
 
-  // public resetMap() {
-  //   this.tiles = [];
-  //   this.grid = [];
-  //
-  //   this.genTiles();
-  //   this.genGrid();
-  // }
-
-  private genTiles() {
-    for(let i = 0; i < this.tiles.length; i++) {
-      const randomBiome = BIOMES[Math.floor(Math.random() * BIOMES.length)];
-      this.tiles[i] = new BiomeTile(randomBiome);
-    }
-  }
-
+  //Génération de la map aléatoire
   private genGrid() {
-    const rowLenghts = [1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1];
+    const rowLenghts = [1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1]; //Tableau réprésentant le nombre de tile par ligne
     let tileIndex = 0;
 
-    for (const length of rowLenghts) {
-      const row: { tile: string }[] = [];
-      for (let i = 0; i < length; i++) {
-        row.push({ tile: this.tiles[tileIndex].getImage() });
+    //Construction des colonnes
+    for(let y = 0; y < rowLenghts.length; y++) {
+      const length = rowLenghts[y];
+      const row: Tile<TileType>[] = [];
+
+      //Construction des lignes
+      for(let x = 0; x < length; x++) {
+        const randomBiome = BIOMES[Math.floor(Math.random() * BIOMES.length)]; //Logique aléatoire pour chaque tuile
+        const tile = new BiomeTile(randomBiome, x, y);
+        row.push(tile); //Ajout de la tile à la ligne
+        this.tiles.push(tile); //Ajout de la tile créée dans le tableau "tiles"
         tileIndex++;
       }
-      this.grid.push(row);
+
+      this.grid.push(row); //Ajout de la ligne à la grille avant de passer à la suivante
     }
+  }
+
+  //Test des coordonnées
+  onTileClick(cell: Tile<TileType>) {
+    console.log('Tile clicked at:', cell.getX(), cell.getY());
   }
 
 }

@@ -17,7 +17,7 @@
   justify-content: center;
 }
 
-.cell {
+.tile {
   position: relative;
   --cell-width: clamp(30px, 10vw, 200px);
   width: var(--cell-width);
@@ -26,13 +26,13 @@
   clip-path: polygon(50% 0, 100% 43.7%, 100% 56.3%, 50% 100%, 0 56.3%, 0 43.7%, 50% 0);
 }
 
-.cell .tile {
+.tile .img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.cell:hover {
+.tile:hover {
   /* scale: 0.9; */
   opacity: 0.9;
 }

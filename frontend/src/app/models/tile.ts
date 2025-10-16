@@ -1,16 +1,15 @@
-export type TileType = {
-  type: string;
-  img: string;
-}
-
-export abstract class Tile<T extends TileType> {
+export abstract class Tile {
 
   protected type: string;
   protected img: string;
+  protected x: number;
+  protected y: number;
 
-  constructor(public value: T) {
-    this.type = value.type;
-    this.img = value.img;
+  constructor(type: string, img: string, x: number, y: number) {
+    this.type = type;
+    this.img = img;
+    this.x = x;
+    this.y = y;
   }
 
   public getType(): string {
@@ -18,61 +17,15 @@ export abstract class Tile<T extends TileType> {
   }
 
   public getImage(): string {
-  return this.img;
+    return this.img;
   }
-}
 
-// export enum Animal {
-//   BEAR,
-//   FOX,
-//   FISH
-// }
-//
-// export enum Biome {
-//   PLAIN,
-//   TREE,
-//   WATER
-// }
-//
-// export const animalLink = {
-//   [Animal.BEAR]: '/bear.svg',
-//   [Animal.FOX]: '/fox.svg',
-//   [Animal.FISH]: '/fish.svg',
-// }
-//
-//
-// export const biomeLink = {
-//   [Biome.PLAIN]: '/plain.svg',
-//   [Biome.TREE]: '/tree.svg',
-//   [Biome.WATER]: '/water.svg',
-// }
-//
-// export class Tile {
-//
-//   private type: 'biome' | 'animal';
-//   private value: Biome | Animal;
-//   private image: string;
-//
-//   constructor(type: 'biome' | 'animal', value: Biome | Animal) {
-//     this.type = type;
-//     this.value = value;
-//     if (type == 'biome') {
-//       this.image = biomeLink[value];
-//     } else {
-//       this.image = animalLink[value];
-//     }
-//   }
-//
-//   public getType(): 'biome' | 'animal' {
-//     return this.type;
-//   }
-//
-//   public getValue(): Biome | Animal {
-//     return this.value;
-//   }
-//
-//   public getImage(): string {
-//     return this.image;
-//   }
-//
-// }
+  public getX(): number {
+    return this.x;
+  }
+
+  public getY(): number {
+    return this.y;
+  }
+
+}

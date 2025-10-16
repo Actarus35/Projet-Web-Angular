@@ -1,20 +1,32 @@
 import { Tile } from "./tile";
 
-export type AnimalType = {
-  type: 'bear' | 'fox' | 'fish';
-  img: string;
-}
+export class AnimalTile extends Tile {
 
-export const ANIMALS: AnimalType[] = [
-  { type: 'bear', img: '/bear.svg' },
-  { type: 'fox', img: '/fox.svg' },
-  { type: 'fish', img: '/fish.svg' }
-];
-
-export class AnimalTile extends Tile<AnimalType>{
-
-  constructor(value: AnimalType) {
-    super(value);
+  constructor(type: string, img: string, x: number, y: number) {
+    super(type, img, x, y);
   }
 
 }
+
+export class BearTile extends AnimalTile {
+
+  constructor(x:number, y: number) {
+    super('bear', '/bear.svg', x, y);
+  }
+}
+
+export class FoxTile extends AnimalTile {
+
+  constructor(x:number, y: number) {
+    super('fox', '/fox.svg', x, y);
+  }
+}
+
+export class FishTile extends AnimalTile {
+
+  constructor(x:number, y: number) {
+    super('fish', '/fish.svg', x, y);
+  }
+}
+
+export const ANIMALS = [BearTile, FoxTile, FishTile];

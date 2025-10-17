@@ -1,0 +1,77 @@
+classDiagram 
+
+%% ========================
+%%        Classes
+%% ========================
+
+class Tile {
+  <<abstract>>
+  - int x
+  - int y
+  - string type
+  - string img 
+}
+
+class AnimalTile
+
+class BiomeTile
+
+class ToolBox {
+  - int[] stock
+  + updateStock(AnimalTile a)
+}
+
+class ScoreService {
+  - int points
+  - int goal
+  - int turn
+  + updateTotal()
+  + updateTurn()
+  + updateGoal()
+}
+
+class GameService
+
+class RestService
+
+class Player {
+    - int id
+    - String playerName
+    + setPlayerName(String name)
+}
+
+class Map {
+  - String mapName
+  + generateMap()
+  + playMap()
+}
+
+class History{
+    <<Interacto>>
+}
+
+%% ========================
+%%        Relations
+%% ========================
+
+Tile <|-- AnimalTile
+Tile <|-- BiomeTile
+
+AnimalTile <|-- BearTile
+AnimalTile <|-- FoxTile
+AnimalTile <|-- FishType
+
+BiomeTile <|-- PlainTile
+BiomeTile <|-- TreeTile
+BiomeTile <|-- WaterTile
+
+ToolBox "1" <-- "0..*" AnimalTile
+
+Map "1" *-- "64" Tile : map
+Map "1" *-- "0..5" ScoreService : topFive
+GameService "1" *-- "1" Player : player
+GameService "1" *-- "1" ToolBox : toolbox
+GameService "1" *-- "1" Map : map
+GameService "1" *-- "1" ScoreService : score
+GameService "1" *-- "1" RestService : restService
+GameService "1" *-- "1" History : history

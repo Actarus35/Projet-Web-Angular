@@ -1,0 +1,31 @@
+classDiagram 
+
+%% ========================
+%%        Classes
+%% ========================
+
+class GameApplication
+
+class RestController
+
+class MapModel {
+    - int id
+    - String mapName
+}
+
+class MapDTO
+
+class MapService
+
+class MapRepository {<<interface>>}
+
+%% ========================
+%%        Relations
+%% ========================
+GameApplication "1" -- "1" RestController
+RestController -- MapModel
+RestController "1" *-- "1" MapService : service
+MapService "1" *-- "1" MapRepository : repository
+MapService --  MapModel
+MapRepository "1" -- "*" MapModel
+MapRepository --|> CrudRepository~MapDTO, Int~

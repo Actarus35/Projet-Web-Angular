@@ -1,0 +1,13 @@
+sequenceDiagram
+    Front->>RestController: GET /map/{id}
+    RestController->>MapService: getMap(id)
+        MapService->>MapRepository: findById(id)
+    alt existById
+        MapRepository-->> MapService:MapModel
+        MapService-->>RestController: MapModel
+        RestController-->>Front: MapDTO (JSON)
+    else !existById
+        MapRepository-->>MapService: Optional Empty()
+        MapService-->>RestController: NotFoundException
+        RestController-->>Front: HTTP 404 (ID Not Found)
+    end

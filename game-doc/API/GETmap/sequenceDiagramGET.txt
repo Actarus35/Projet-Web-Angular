@@ -1,0 +1,7 @@
+sequenceDiagram
+    Front->>RestController: GET /map
+    RestController->>MapService: getListMap()
+    MapService->>MapRepository: findAll()
+    MapRepository-->> MapService: List<MapModel>
+    MapService-->>RestController: List<MapModel>
+    RestController-->>Front: List<MapNameDTO> (JSON)

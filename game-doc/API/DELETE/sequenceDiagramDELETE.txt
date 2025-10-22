@@ -1,0 +1,14 @@
+sequenceDiagram
+    Front->>RestController: DELETE /map/{id}
+    RestController->>MapService: deleteMap(id)
+        MapService->>MapRepository: findById(id)
+    alt existById
+        MapRepository-->> MapService:MapModel
+        MapService->>MapRepository: deleteById(id)
+        MapService-->>RestController: MapDeletedSuccessfully
+        RestController-->>Front: HTTP 200 (Success)
+    else !existById
+        MapRepository-->>MapService: Optional Empty()
+        MapService-->>RestController: NotFoundException
+        RestController-->>Front: HTTP 404 (ID Not Found)
+    end

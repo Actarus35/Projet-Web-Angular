@@ -1,0 +1,139 @@
+openapi: 3.0.0
+info:
+  title: Routes du projet web
+  description: |-
+    Ce projet de Web a pour but de nous faire maîtriser les bases du développement d'une application web en créant un jeu du taquin
+  version: 1.0.12
+  
+servers:
+  - url: "http://localhost:8080/api"
+    
+tags:
+  - name: Map
+    description: Gestion des maps
+      
+paths:
+  /map:
+    post:
+      tags:
+        - Map
+      summary: Création d'une map
+      responses:
+        '200':
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Map'
+        '400':
+          description: ID introuvable
+    get:
+      tags:
+        - Map
+      summary: Récupère la liste de map existantes
+      responses:
+        '200':
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListMapName'
+        '400':
+          description: ID introuvable
+  /map/{id}:
+    get:
+      tags:
+        - Map
+      summary: Récupère la map souhaitée
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Map'
+        '400':
+          description: ID introuvable
+    delete:
+      tags:
+        - Map
+      summary: Supprime une map
+      operationId: deleteMap
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Opération réussie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Map'
+        '400':
+          description: ID introuvable
+  
+
+
+components:
+  schemas:
+    MapName:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+          examples: [10, 1]
+        name:
+          type: string
+          examples: ["SuperMap", "MeilleureMap"]
+    Map:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/MapName'
+        - type: object
+          required:
+            - tiles
+      properties:
+        tiles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tile'
+          minItems: 64
+          maxItems: 64
+    Tile:
+      type: object
+      properties:
+        x:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 7
+        y:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 14
+        type:
+          type: string
+          examples: ["plain", "tree", "water", "bear", "fox", "fish"]
+        img:
+          type: string
+          examples: ["/plain.svg", "/tree.svg", "/water.svg", "/bear.svg", "/fox.svg", "/fish.svg"]
+    ListMapName:
+      type: array
+      items:
+        $ref: '#/components/schemas/MapName'

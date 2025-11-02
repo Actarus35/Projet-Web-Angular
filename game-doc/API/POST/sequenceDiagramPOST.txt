@@ -1,0 +1,13 @@
+sequenceDiagram
+    Front->>RestController: POST /map (MapCreateDTO)
+    RestController->>MapService: createMap(MapCreateDTO)
+    MapService->>MapRepository: save(MapModel)
+    alt MapModel != null
+        MapRepository-->> MapService: MapModel (avec id)
+        MapService-->>RestController: MapModel
+        RestController-->>Front: MapDTO (JSON)
+    else MapModel == null
+        MapRepository-->>MapService: IllegalArgumentException
+        MapService-->>RestController: IllegalArgumentException
+        RestController-->>Front: HTTP 400 (Invalid Input)
+    end

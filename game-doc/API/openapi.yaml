@@ -18,28 +18,32 @@ paths:
       tags:
         - Map
       summary: Création d'une map
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MapCreate"
       responses:
-        '200':
-          description: Opération réussie
+        201:
+          description: Map created successfully
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Map'
-        '400':
-          description: ID introuvable
+        400:
+          description: Invalid Input
     get:
       tags:
         - Map
       summary: Récupère la liste de map existantes
       responses:
-        '200':
-          description: Opération réussie
+        200:
+          description: OK
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ListMapName'
-        '400':
-          description: ID introuvable
   /map/{id}:
     get:
       tags:
@@ -53,14 +57,14 @@ paths:
             type: integer
             format: int64
       responses:
-        '200':
-          description: Opération réussie
+        200:
+          description: OK
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Map'
-        '400':
-          description: ID introuvable
+        404:
+          description: ID Not Found
     delete:
       tags:
         - Map
@@ -74,19 +78,29 @@ paths:
             type: integer
             format: int64
       responses:
-        '200':
-          description: Opération réussie
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Map'
-        '400':
-          description: ID introuvable
-  
+        200:
+          description: OK
+        404:
+          description: ID Not Found
 
 
 components:
   schemas:
+    MapCreate:
+      type: object
+      required:
+        - name
+        - tiles
+      properties:
+        name:
+          type: string
+          examples: ["SuperMap", "MeilleureMap"]
+        tiles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tile'
+          minItems: 64
+          maxItems: 64
     MapName:
       type: object
       required:
@@ -104,16 +118,7 @@ components:
       type: object
       allOf:
         - $ref: '#/components/schemas/MapName'
-        - type: object
-          required:
-            - tiles
-      properties:
-        tiles:
-          type: array
-          items:
-            $ref: '#/components/schemas/Tile'
-          minItems: 64
-          maxItems: 64
+        - $ref: '#/components/schemas/MapCreate'
     Tile:
       type: object
       properties:

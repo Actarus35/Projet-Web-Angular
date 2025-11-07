@@ -30,3 +30,26 @@ export class MapModel {
   }
     
 }
+
+export interface TileDTO {
+  x: number;
+  y: number;
+  type: string;
+  img: string;
+}
+
+export interface MapCreateDTO {
+  name: string;
+  tiles: TileDTO[];
+}
+
+export interface MapDTO {
+  id: number;
+  name: string;
+  tiles: TileDTO[];
+}
+
+export interface MapNameDTO {
+  id: number;
+  name: string;
+}

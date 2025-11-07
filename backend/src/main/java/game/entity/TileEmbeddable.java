@@ -15,7 +15,7 @@ public class TileEmbeddable {
     }
 
     public int getY() {
-        return this.x;
+        return this.y;
     }
 
     public String getType() {

@@ -26,9 +26,11 @@ export class Map {
     }
   }
 
-  // Test des coordonnées
   onTileClick(tile: Tile) {
-    console.log('Tile clicked at:', tile.getX(), tile.getY());
+    console.log('Tile clicked at:', tile.getX(), tile.getY());  // Test des coordonnées
+    if(this.gameService.toolboxClicked()){
+      this.gameService.mapClicked.set(tile);
+    }
   }
 
 }

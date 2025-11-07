@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { KeyValuePipe, CommonModule } from '@angular/common';
 
+import { GameService } from '../../services/game-service';
 @Component({
   selector: 'app-toolbox',
   imports: [KeyValuePipe, CommonModule],
@@ -9,11 +10,19 @@ import { KeyValuePipe, CommonModule } from '@angular/common';
 })
 export class Toolbox {
 
-  animals = {
-    "/bear.svg" : 1,
-    "/fox.svg" : 0,
-    "/fish.svg" : 0
-  };
+  animals = {};
 
-  ngOnInit(): void {}
+  constructor(private gameService : GameService) {}
+
+  ngOnInit(): void {
+    const t = this.gameService.toolbox();
+    if (t) {
+      this.animals = t.getAnimals();
+    }  
+  }
+
+  onClick(animal: string) : void {
+    this.gameService.toolboxClicked.set(animal);
+    console.log(animal);
+  }
 }

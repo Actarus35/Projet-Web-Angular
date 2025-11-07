@@ -28,4 +28,45 @@ export abstract class Tile {
     return this.y;
   }
 
+  public setType(type: string) : void {
+    this.type = type;
+    switch(type) {
+      case "bear":
+        this.img = "/bear.svg";
+        break;
+      
+      case "fox":
+        this.img = "/fox.svg";
+        break;
+      
+      case "fish":
+        this.img = "/fish.svg"
+        break;
+
+      default :
+        break;
+    }
+  }
+
+  public isAddable(type: string) : boolean {
+    let res = false;
+    switch(this.type){
+      case "plain":
+        res = type != "fish";
+        break;
+      
+      case "tree":
+        res = type != "fish";
+        break;
+      
+      case "water":
+        res = type == "fish";
+        break;
+
+      default :
+        break;
+    }
+    return res;
+  }
+
 }

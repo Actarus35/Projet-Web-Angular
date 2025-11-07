@@ -1,11 +1,10 @@
 import { Tile } from "./tile";
 
-export class BiomeTile extends Tile{
+export abstract class BiomeTile extends Tile{
 
   constructor(type: string, img: string, x: number, y: number) {
     super(type, img, x, y);
   }
-
 }
 
 export class PlainTile extends BiomeTile {

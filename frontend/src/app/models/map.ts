@@ -24,4 +24,9 @@ export class MapModel {
       this.grid.push(row);  // Ajout de la ligne à la grille avant de passer à la suivante
     }
   }
+
+  updateTile(newType: string, tile: Tile) : void{
+    tile.setType(newType);
+  }
+    
 }

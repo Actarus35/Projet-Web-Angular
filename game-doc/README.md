@@ -131,7 +131,7 @@ info:
   version: 1.0.12
   
 servers:
-  - url: "http://localhost:8080/api"
+  - url: "http://localhost:4444/api/game"
     
 tags:
   - name: Map
@@ -150,20 +150,20 @@ paths:
             schema:
               $ref: "#/components/schemas/MapCreate"
       responses:
-        201:
+        '201':
           description: Map created successfully
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Map'
-        400:
+        '400':
           description: Invalid Input
     get:
       tags:
         - Map
       summary: Récupère la liste de map existantes
       responses:
-        200:
+        '200':
           description: OK
           content:
             application/json:
@@ -182,13 +182,13 @@ paths:
             type: integer
             format: int64
       responses:
-        200:
+        '200':
           description: OK
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Map'
-        404:
+        '404':
           description: ID Not Found
     delete:
       tags:
@@ -203,9 +203,9 @@ paths:
             type: integer
             format: int64
       responses:
-        200:
+        '200':
           description: OK
-        404:
+        '404':
           description: ID Not Found
 
 
@@ -256,7 +256,7 @@ components:
           type: integer
           format: int64
           minimum: 0
-          maximum: 14
+          maximum: 7
         type:
           type: string
           examples: ["plain", "tree", "water", "bear", "fox", "fish"]

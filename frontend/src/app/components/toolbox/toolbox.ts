@@ -10,7 +10,7 @@ import { GameService } from '../../services/game-service';
 })
 export class Toolbox {
 
-  animals = {};
+  animals : Record<string, number> = {};
 
   constructor(private gameService : GameService) {}
 

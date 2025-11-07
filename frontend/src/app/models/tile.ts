@@ -48,6 +48,7 @@ export abstract class Tile {
     }
   }
 
+  // Vérifie si on peux ajouter un animal sur une tile en fonction de leur type
   public isAddable(type: string) : boolean {
     let res = false;
     switch(this.type){

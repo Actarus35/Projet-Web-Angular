@@ -1,8 +1,8 @@
 export class ToolboxModel {
-    animals : Record<string, number>= {
-    "bear" : 5,
-    "fox" : 5,
-    "fish" : 5
+    animals : Record<string, number> = {
+    "bear" : 1,
+    "fox" : 0,
+    "fish" : 0
   };
 
   getAnimals() {

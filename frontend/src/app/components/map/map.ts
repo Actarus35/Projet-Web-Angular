@@ -17,9 +17,8 @@ export class Map {
 
   constructor(private gameService : GameService) {}
 
-  ngOnInit(): void {
-    // Le component utilise la map créée par le GameService pour l'afficher
-    this.gameService.initGame();
+  async ngOnInit() {
+    await this.gameService.initGame();
     const map = this.gameService.map();
     if (map) {
       this.grid = map.grid;

@@ -13,7 +13,7 @@ export class GameService {
   // Signal qui stocke la map courante
   map = signal<MapModel | null> (null);
   toolbox = signal<ToolboxModel | null> (null);
-  toolboxClicked = signal<string | null>(null);
+  toolboxClicked = signal<string | null>(null);
   mapClicked = signal<Tile | null>(null);
   currentId = signal<number | null>(null);
 
@@ -27,6 +27,10 @@ export class GameService {
   }
 
   async initGame(): Promise<void> {
+    // Création de la toolbox
+    const toolbox = new ToolboxModel();
+    this.toolbox.set(toolbox);
+
     const map = new MapModel();
     map.genGrid();
 
@@ -38,10 +42,6 @@ export class GameService {
     const dto = await firstValueFrom(this.api.getMap(created.id));
 
     this.map.set(mapDtoToModel(dto));
-
-    // Création de la toolbox
-    const toolbox = new ToolboxModel();
-    this.toolbox.set(toolbox);
   }
 
   // On met à jour la toolbox et la map quand elles ont été cliquées

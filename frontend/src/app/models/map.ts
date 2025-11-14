@@ -3,6 +3,7 @@ import { BIOMES } from './biome-tile';
 
 export class MapModel {
   readonly size = 8;
+  name: string | null = null;
   grid: Tile[][] = [];
 
   constructor() {}
@@ -28,7 +29,18 @@ export class MapModel {
   updateTile(newType: string, tile: Tile) : void{
     tile.setType(newType);
   }
-    
+
+  setName(name: string): void {
+    this.name = name;
+  }
+
+  getName(): string {
+    if (this.name){
+      return this.name;
+    }
+    return "";
+  }
+
 }
 
 export interface TileDTO {

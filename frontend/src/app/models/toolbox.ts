@@ -11,19 +11,19 @@ export class ToolboxModel {
 
   updateStock(type: string, n: number) : void {
     switch(type) {
-      case "bear" : 
+      case "bear" :
         this.animals["bear"] += n;
         break;
-      
-      case "fox" : 
+
+      case "fox" :
         this.animals["fox"] += n;
         break;
-      
-      case "fish" : 
+
+      case "fish" :
         this.animals["fish"] += n;
         break;
-      
-      default : 
+
+      default :
         break;
     }
   }

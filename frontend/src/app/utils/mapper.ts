@@ -4,6 +4,7 @@ import { Tile } from "../models/tile";
 
 export function mapDtoToModel(dto: MapDTO): MapModel {
   const map = new MapModel();
+  map.setName(dto.name);
   map.grid = [];
 
   map.grid = Array.from({ length: map.size }, () => Array<Tile>(map.size).fill(null as any));
@@ -26,13 +27,14 @@ export function mapDtoToModel(dto: MapDTO): MapModel {
   return map;
 }
 
-export function mapModelToCreateDto(model: MapModel, name: string): MapCreateDTO {
+export function mapModelToCreateDto(model: MapModel): MapCreateDTO {
   const tiles = model.grid.flat().map(tile => ({
     x: tile.getX(),
     y: tile.getY(),
     type: tile.getType(),
     img: tile.getImage()
   }));
+  const name = model.getName();
 
   return {
     name,

@@ -1,9 +1,13 @@
 <main>
   <h1 class="name">{{mapName}}</h1>
+  <div class="playerName">
+    <label for="player-name">Player name</label>
+    <input id="player-name" type="text" [(ngModel)]="player" (ngModelChange)="changePlayerName($event)"/>
+  </div>
   <app-map />
   <app-toolbox />
   <app-score />
   <button class="button" type="button" (click)="backToMenu()">
-      <span>Back to menu page</span>
+    <span>Back to menu page</span>
   </button>
 </main>

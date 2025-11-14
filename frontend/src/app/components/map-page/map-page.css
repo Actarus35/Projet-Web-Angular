@@ -4,6 +4,14 @@
   right: 50px;
 }
 
+.playerName {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 100px;
+  right: 50px;
+}
+
 .button {
   position: fixed;
   bottom: 50px;

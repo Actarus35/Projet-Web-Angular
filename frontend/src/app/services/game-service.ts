@@ -18,6 +18,7 @@ export class GameService {
   toolboxClicked = signal<string | null>(null);
   mapClicked = signal<Tile | null>(null);
   currentId = signal<number | null>(null);
+  player = signal<string>('');
 
   constructor(private api:RestService){
     // Une fois que les deux clics nécessaires au placement d'un animal sont faits, on lance la méthode d'update

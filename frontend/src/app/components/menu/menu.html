@@ -15,7 +15,7 @@
 
     <div class="field">
       <label for="player-name">Player name</label>
-      <input id="player-name" type="text" />
+      <input id="player-name" type="text" [(ngModel)]="playerName" (ngModelChange)="onPlayerNameChange($event)"/>
     </div>
   </section>
 </div>

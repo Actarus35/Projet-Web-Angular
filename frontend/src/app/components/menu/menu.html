@@ -1,0 +1,21 @@
+<div class="menu-container">
+  <section class="content">
+    <p class="section-label">Select a map to play with:</p>
+
+    <div class="map-box" role="group" aria-labelledby="map-group-label">
+      <button class="map-item" type="buttonn" (click)="genRandomMap()">
+        <span>Generate a random map</span>
+      </button>
+      <button class="map-item" type="button" *ngFor="let m of maps" (click)="genExistingMap(m)">
+        <span>Play with '{{ m.name }}'</span>
+      </button>
+    </div>
+
+    <p class="hint">Click on a map item to launch the game with.</p>
+
+    <div class="field">
+      <label for="player-name">Player name</label>
+      <input id="player-name" type="text" />
+    </div>
+  </section>
+</div>

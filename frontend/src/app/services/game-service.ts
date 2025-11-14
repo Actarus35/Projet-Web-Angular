@@ -1,10 +1,10 @@
 import { Injectable, signal, effect } from '@angular/core';
-import { MapDTO, MapModel } from '../models/map';
+import { MapModel, MapNameDTO } from '../models/map';
 import { RestService } from './rest-service';
 import { ToolboxModel } from '../models/toolbox';
 import { ScoreModel } from '../models/score';
 import { Tile } from '../models/tile';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { mapDtoToModel, mapModelToCreateDto } from '../utils/mapper';
 
 @Injectable({
@@ -28,7 +28,30 @@ export class GameService {
     });
   }
 
-  async initGame(): Promise<void> {
+  getAllMapNames(): Observable<MapNameDTO[]> {
+    return this.api.getMapList();
+  }
+
+  async createAndSaveMap(name: string): Promise<void> {
+    this.initMapPage();
+    const map = new MapModel();
+    map.genGrid();
+    map.setName(name);
+
+    const dto = await firstValueFrom(this.api.createMap(mapModelToCreateDto(map)))
+
+    this.map.set(mapDtoToModel(dto));
+    this.currentId.set(dto.id);
+  }
+
+  async loadExistingMap(id: number): Promise<void> {
+    this.initMapPage();
+    this.currentId.set(id);
+    const dto = await firstValueFrom(this.api.getMap(id));
+    this.map.set(mapDtoToModel(dto));
+  }
+
+  initMapPage(): void {
     // Création de la toolbox
     const toolbox = new ToolboxModel();
     this.toolbox.set(toolbox);
@@ -36,25 +59,12 @@ export class GameService {
     // Création du score
     const score = new ScoreModel();
     this.score.set(score);
-
-    // Création de la map
-    const map = new MapModel();
-    map.genGrid();
-
-    const created: MapDTO = await firstValueFrom(
-      this.api.createMap(mapModelToCreateDto(map, "Coucou"))
-    );
-    this.currentId.set(created.id);
-
-    const dto = await firstValueFrom(this.api.getMap(created.id));
-
-    this.map.set(mapDtoToModel(dto));
   }
 
   // On met à jour la toolbox et la map quand elles ont été cliquées
   onBothClicked(typeTool: string , tileMap: Tile): void{
     // Maj faite seulement s'il y a l'animal demandé en stock et qu'on peut l'ajouter sur le biome demandé
-    if(this.toolbox()?.animals[typeTool] != 0 && tileMap.isAddable(typeTool)){   
+    if(this.toolbox()?.animals[typeTool] != 0 && tileMap.isAddable(typeTool)){
       this.toolbox()?.updateStock(typeTool, -1);
       this.map()?.updateTile(typeTool, tileMap);
       this.score()?.updateScore(typeTool, 1);

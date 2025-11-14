@@ -6,9 +6,10 @@ import { Tile } from '../../models/tile';
 
 @Component({
   selector: 'app-map',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './map.html',
-  styleUrl: './map.css'
+  styleUrls: ['./map.css']
 })
 
 export class Map {
@@ -17,8 +18,7 @@ export class Map {
 
   constructor(private gameService : GameService) {}
 
-  async ngOnInit() {
-    await this.gameService.initGame();
+  ngOnInit() {
     const map = this.gameService.map();
     if (map) {
       this.grid = map.grid;

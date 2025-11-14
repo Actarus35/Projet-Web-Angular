@@ -1,0 +1,110 @@
+:host {
+  --ink: #111;
+  --muted: #6b7280; /* gray-500 */
+  --box: #e5e7eb;   /* gray-200 */
+  --focus: #2563eb; /* blue-600 */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  width: 150vh;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Conteneur du menu centré */
+.menu-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin-top: 200px;
+}
+
+/* Contenu principal */
+.content {
+  max-width: 680px;
+}
+
+.section-label {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* Bloc des radios */
+.map-box {
+  width: 300px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 14px 16px 10px;
+  margin: 8px 0 10px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0,0,0,.06);
+}
+
+/* Chaque bouton "map" ressemble à ton ancien label */
+.map-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+}
+
+/* Pseudo-radio à droite */
+.map-item::after {
+  content: "";
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: inline-block;
+  /* état "non coché" => rond vide */
+}
+
+/* État actif (équivalent à :checked) */
+.map-item--active::after {
+  background: var(--ink);
+}
+
+/* Focus clavier sur le bouton */
+.map-item:focus-visible {
+  outline: 2px dashed var(--focus);
+  outline-offset: 2px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 28px;
+}
+
+/* Champ nom du joueur */
+.field {
+  display: grid;
+  gap: 6px;
+  width: 220px;
+}
+
+.field label { font-size: 14px; }
+
+.field input[type="text"] {
+  border: none;
+  border-bottom: 2px solid var(--ink);
+  padding: 6px 2px 4px;
+  font: inherit;
+  background: transparent;
+  outline: none;
+}
+
+.field input[type="text"]:focus {
+  border-bottom-color: var(--focus);
+}

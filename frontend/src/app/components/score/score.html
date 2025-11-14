@@ -1,6 +1,6 @@
 <div class="score-container">
     <h2>Score :</h2>
-    <p> {{ points }} / {{ goal }}</p>
-    <p> Turn #{{ turn }}</p>
+    <p> {{ this.gameService.score()?.getPoints() }} / {{ this.gameService.score()?.getGoal() }}</p>
+    <p> Turn #{{ this.gameService.score()?.getTurn() }}</p>
 </div>
 

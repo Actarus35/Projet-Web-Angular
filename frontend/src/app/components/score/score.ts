@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { GameService } from '../../services/game-service';
 
 @Component({
   selector: 'app-score',
@@ -7,7 +8,8 @@ import { Component } from '@angular/core';
   styleUrl: './score.css'
 })
 export class Score {
-  turn = 1;
-  points = 0;
-  goal = 10;
+
+  constructor(protected gameService : GameService) {}
+
 }
+

@@ -27,6 +27,7 @@ export class Map {
 
   onTileClick(tile: Tile) {
     console.log('Tile clicked at:', tile.getX(), tile.getY());  // Test des coordonnées
+    console.log('Tile type : ', tile.getType());
     if(this.gameService.toolboxClicked()){
       this.gameService.mapClicked.set(tile);
     }

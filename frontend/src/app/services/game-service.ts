@@ -11,13 +11,19 @@ import { mapDtoToModel, mapModelToCreateDto } from '../utils/mapper';
   providedIn: 'root'
 })
 export class GameService {
-  // Signal qui stocke la map courante
+  // Signaux qui stockent la map, la toolbox et le score courants
   map = signal<MapModel | null> (null);
   toolbox = signal<ToolboxModel | null> (null);
   score = signal<ScoreModel | null> (null);
+
+  // Signaux qui récupèrent les valeurs associées aux clicks
   toolboxClicked = signal<string | null>(null);
   mapClicked = signal<Tile | null>(null);
+
+  // Signal qui récupère l'identifiant de la map courante  
   currentId = signal<number | null>(null);
+
+  // Signal qui récupère le nom du joueur
   player = signal<string>('');
 
   constructor(private api:RestService){
@@ -66,13 +72,20 @@ export class GameService {
   onBothClicked(typeTool: string , tileMap: Tile): void{
     // Maj faite seulement s'il y a l'animal demandé en stock et qu'on peut l'ajouter sur le biome demandé
     if(this.toolbox()?.animals[typeTool] != 0 && tileMap.isAddable(typeTool)){
+      let neighbors = this.map()!.getNeighbors(typeTool, tileMap);
+      let previousTurn = this.score()!.getTurn();
+
       this.toolbox()?.updateStock(typeTool, -1);
       this.map()?.updateTile(typeTool, tileMap);
-      this.score()?.updateScore(typeTool, 1);
-      if(this.score()?.getNextTurn()){
-        this.toolbox()?.updateStock('bear', 1);
-        this.toolbox()?.updateStock('fox', 1);
-        this.toolbox()?.updateStock('fish', 1);
+      this.score()?.updateScore(typeTool, neighbors, 1);
+
+      // On regarde de combien de tours on a monté
+      let t = this.score()!.getTurn() - previousTurn;
+      if(t > 0){
+        // On gagne autant d'animaux que de tours montés
+        this.toolbox()?.updateStock('bear', t);
+        this.toolbox()?.updateStock('fox', t);
+        this.toolbox()?.updateStock('fish', t);
         this.score()?.setNextTurnFalse()
       }
       this.mapClicked.set(null);

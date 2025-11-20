@@ -24,25 +24,26 @@ export class ScoreModel {
         this.nextTurn = false;
     }
 
-    updateScore(type: string, n: number) : void {
+    updateScore(type: string, neighbors: Record<string, number>, n: number) : void {
         switch(type) {
             case "bear" : 
-                this.points += n * 6;
+                this.points += n * 6 + neighbors["tree"] * 4 + neighbors["fish"] * 7 - neighbors["fox"] * 2 - neighbors["bear"] * 5;
                 break;
             
             case "fox" : 
-                this.points += n * 5;
+                this.points += n * 5 + neighbors["plain"] * 7 - neighbors["fox"] * 2;
                 break;
             
             case "fish" : 
-                this.points += n * 8;
+                this.points += n * 8 + neighbors["water"] * 5 - neighbors["fish"] * 2;
                 break;
             
             default : 
                 break;
         }
 
-        if(this.points >= this.goal){
+        // Il peut arriver qu'on passe plusieurs tours en posant un seul animal
+        while(this.points >= this.goal){
             this.updateTurn(1);
             this.updateGoal(1);
         }

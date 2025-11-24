@@ -64,8 +64,8 @@ export class MapModel {
               nY = y + j;
               if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
                 neighbors[this.grid[nY][nX].getType()] += 1;
+                console.log(nX,nY,this.grid[nX][nY].getType());
               }
-              console.log(nX,nY,this.grid[nX][nY].getType());
             }
           }
         }
@@ -78,8 +78,8 @@ export class MapModel {
               nY = y + j;
               if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
                 neighbors[this.grid[nY][nX].getType()] += 1;
+                console.log(nX,nY,this.grid[nX][nY].getType());
               }
-              console.log(nX,nY,this.grid[nX][nY].getType());
             }
           }
         }

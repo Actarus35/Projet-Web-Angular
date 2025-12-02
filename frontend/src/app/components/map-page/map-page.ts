@@ -1,22 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, WritableSignal } from '@angular/core';
 import { Map as MapComponent } from '../map/map';
 import { Toolbox } from '../toolbox/toolbox';
-import { Router } from '@angular/router';
 import { GameService } from '../../services/game-service';
 import { Score } from '../score/score';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { FinJeuModel } from '../../models/fin-jeu';
+import { FinJeu } from '../fin-jeu/fin-jeu';
 
 @Component({
   selector: 'app-map-page',
-  imports: [FormsModule, MapComponent, Toolbox, Score],
+  imports: [CommonModule, FormsModule, MapComponent, Toolbox, Score, FinJeu],
   templateUrl: './map-page.html',
   styleUrl: './map-page.css'
 })
 export class MapPage {
   mapName: string = "";
-  player: string= "";
+  player: string = "";
+  finJeu: WritableSignal<FinJeuModel>;
 
-  constructor(private gameService: GameService, private router: Router) {}
+  constructor(private gameService: GameService) {
+    this.finJeu = this.gameService.finJeu;
+  }
 
   ngOnInit() {
     const map = this.gameService.map();
@@ -28,8 +33,8 @@ export class MapPage {
     this.player = this.gameService.player();
   }
 
-  backToMenu() {
-    this.router.navigate(['/menu']);
+  endGame() {
+    this.gameService.finJeu().setIsFinished(true);
   }
 
   changePlayerName(name: string) {

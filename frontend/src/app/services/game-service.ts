@@ -34,6 +34,10 @@ export class GameService {
       if (this.toolboxClicked() && this.mapClicked()) {
         this.onBothClicked(this.toolboxClicked()!, this.mapClicked()!);
       }
+
+      if (this.toolbox().getNbAnimals() == 0){
+        this.finJeu().setIsFinished(true);
+      }
     });
   }
 

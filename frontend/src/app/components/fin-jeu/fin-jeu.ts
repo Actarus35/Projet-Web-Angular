@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { FinJeuModel } from '../../models/fin-jeu';
 import { ScoreModel } from '../../models/score';
 import { CommonModule } from '@angular/common';
+import { ToolboxModel } from '../../models/toolbox';
 
 @Component({
   selector: 'app-fin-jeu',
@@ -26,5 +27,7 @@ export class FinJeu {
   backToMenu() {
     this.router.navigate(['/menu']);
     this.gameService.finJeu().setIsFinished(false);
+    this.score.set(new ScoreModel);
+    this.gameService.toolbox.set(new ToolboxModel);
   }
 }

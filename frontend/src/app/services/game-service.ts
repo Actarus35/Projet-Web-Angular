@@ -29,13 +29,19 @@ export class GameService {
   player = signal<string>('');
 
   constructor(private api:RestService){
-    // Une fois que les deux clics nécessaires au placement d'un animal sont faits, on lance la méthode d'update
     effect(() => {
+      // Une fois que les deux clics nécessaires au placement d'un animal sont faits, on lance les méthodes d'update
       if (this.toolboxClicked() && this.mapClicked()) {
         this.onBothClicked(this.toolboxClicked()!, this.mapClicked()!);
       }
 
+      // Si on n'a plus d'animaux disponibles, la partie est finie
       if (this.toolbox().getNbAnimals() == 0){
+        this.finJeu().setIsFinished(true);
+      }
+
+      // Si on ne peux plus poser de tuile, la partie est finie
+      if(this.map()?.isPlayable(this.toolbox().getAnimals())){
         this.finJeu().setIsFinished(true);
       }
     });
@@ -74,7 +80,7 @@ export class GameService {
       this.score().updateScore(typeTool, neighbors, 1);
 
       // On regarde de combien de tours on a monté
-      let t = this.score().getTurn() - previousTurn;
+      let t = this.score().getTurn() - previousTurn;     
       if(t > 0){
         // On gagne autant d'animaux que de tours montés
         this.toolbox().updateStock('bear', t);
@@ -82,6 +88,7 @@ export class GameService {
         this.toolbox().updateStock('fish', t);
         this.score().setNextTurnFalse()
       }
+        
       this.mapClicked.set(null);
       this.toolboxClicked.set(null);
     }

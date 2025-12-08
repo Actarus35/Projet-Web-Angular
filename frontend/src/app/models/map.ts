@@ -41,6 +41,25 @@ export class MapModel {
     return "";
   }
 
+  getTypeTiles() : Record<string, number>{
+    let types : Record<string, number> = {
+      'plain' : 0,
+      'tree' : 0,
+      'water' : 0,
+      'bear' : 0,
+      'fox' : 0,
+      'fish' : 0
+    }
+
+    for(let y = 0; y < this.size; y++){
+      for(let x = 0; x < this.size; x++){
+        types[this.grid[y][x].getType()] ++;
+      }
+    }
+
+    return types;
+  }
+
   // Récupère les voisins de la tile et ajoute leur type dans un Record
   getNeighbors(typeTool : string, tile: Tile) : Record<string, number> {
       let neighbors : Record<string, number> = {
@@ -86,6 +105,19 @@ export class MapModel {
       }
       console.log(neighbors);
       return neighbors;
+  }
+
+  isPlayable(animals : Record<string, number>) : boolean {
+    let types : Record<string, number> = this.getTypeTiles();
+    if(types["plain"] == 0 && types["tree"] == 0 && types["water"] == 0){
+      return true;
+    }else if(types["water"] == 0 && types["tree"] != 0 && types["plain"] != 0 && animals["bear"] == 0 && animals["fox"] == 0 && animals["fish"] != 0){
+      return true;
+    }else if(types["water"] != 0 && types["tree"] == 0 && types["plain"] == 0 && (animals["bear"] != 0 || animals["fox"] != 0) && animals["fish"] == 0){
+      return true;
+    }else{
+      return false;
+    }
   }
 
 }

@@ -1,5 +1,5 @@
 export class ToolboxModel {
-    animals : Record<string, number> = {
+  animals : Record<string, number> = {
     "bear" : 1,
     "fox" : 0,
     "fish" : 0
@@ -7,6 +7,10 @@ export class ToolboxModel {
 
   getAnimals() {
     return this.animals;
+  }
+
+  getNbAnimals(){
+    return this.animals["bear"] + this.animals["fox"] + this.animals["fish"];
   }
 
   updateStock(type: string, n: number) : void {

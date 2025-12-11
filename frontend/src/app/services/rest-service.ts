@@ -7,7 +7,7 @@ import { MapCreateDTO, MapDTO, MapNameDTO } from '../models/map';
   providedIn: 'root'
 })
 export class RestService {
-  private readonly baseUrl = 'http://localhost:4444/api/game'
+  private readonly baseUrl = '/api/game'
   private readonly jsonHeaders = new HttpHeaders({ 'Content-Type': 'application/json' });
 
   constructor(private http:HttpClient){}

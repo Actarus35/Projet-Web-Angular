@@ -38,7 +38,7 @@ export class Menu {
 
     await this.gameService.createAndSaveMap(`map${this.maps.length}`);
 
-    this.router.navigate([`/map/${this.gameService.currentId}`]);
+    this.router.navigate([`/map/${this.gameService.currentId()}`]);
     this.isLoading = false;
   }
 
@@ -48,7 +48,7 @@ export class Menu {
 
     await this.gameService.loadExistingMap(map.id);
 
-    this.router.navigate([`/map/${this.gameService.currentId}`]);
+    this.router.navigate([`/map/${this.gameService.currentId()}`]);
     this.isLoading = false;
   }
 

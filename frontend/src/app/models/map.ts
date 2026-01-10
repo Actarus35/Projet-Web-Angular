@@ -26,10 +26,6 @@ export class MapModel {
     }
   }
 
-  updateTile(newType: string, tile: Tile) : void{
-    tile.setType(newType);
-  }
-
   setName(name: string): void {
     this.name = name;
   }
@@ -53,7 +49,9 @@ export class MapModel {
 
     for(let y = 0; y < this.size; y++){
       for(let x = 0; x < this.size; x++){
-        types[this.grid[y][x].getType()] ++;
+        if(this.grid[y] && this.grid[y][x]) {
+          types[this.grid[y][x].getType()]++;
+        }
       }
     }
 
@@ -62,49 +60,49 @@ export class MapModel {
 
   // Récupère les voisins de la tile et ajoute leur type dans un Record
   getNeighbors(typeTool : string, tile: Tile) : Record<string, number> {
-      let neighbors : Record<string, number> = {
+    let neighbors : Record<string, number> = {
       'plain' : 0,
       'tree' : 0,
       'water' : 0,
       'bear' : 0,
       'fox' : 0,
       'fish' : 0
-      }
-      let x : number = tile.getX();
-      let y : number = tile.getY();
-      let nX : number;
-      let nY : number;
-      // Si le nouveau type de la tile est bear, on récupère les voisins dans un rayon de 2 tiles
-      if(typeTool == 'bear'){
-        for(let i = -2; i<=2; i++){
-          for(let j = -2; j<=2; j++){
-            if(!(i == 0 && j == 0)){
-              nX = x + i;
-              nY = y + j;
-              if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
-                neighbors[this.grid[nY][nX].getType()] += 1;
-                console.log(nX,nY,this.grid[nX][nY].getType());
-              }
+    }
+    let x : number = tile.getX();
+    let y : number = tile.getY();
+    let nX : number;
+    let nY : number;
+    // Si le nouveau type de la tile est bear, on récupère les voisins dans un rayon de 2 tiles
+    if(typeTool == 'bear'){
+      for(let i = -2; i<=2; i++){
+        for(let j = -2; j<=2; j++){
+          if(!(i == 0 && j == 0)){
+            nX = x + i;
+            nY = y + j;
+            if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
+              neighbors[this.grid[nY][nX].getType()] += 1;
+              console.log(nX,nY,this.grid[nX][nY].getType());
             }
           }
         }
+      }
       // Sinon, on les récupère dans un rayon d'une tile
-      }else{
-        for(let i = -1; i<=1; i++){
-          for(let j = -1; j<=1; j++){
-            if(!(i == 0 && j == 0)){
-              nX = x + i;
-              nY = y + j;
-              if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
-                neighbors[this.grid[nY][nX].getType()] += 1;
-                console.log(nX,nY,this.grid[nX][nY].getType());
-              }
+    }else{
+      for(let i = -1; i<=1; i++){
+        for(let j = -1; j<=1; j++){
+          if(!(i == 0 && j == 0)){
+            nX = x + i;
+            nY = y + j;
+            if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
+              neighbors[this.grid[nY][nX].getType()] += 1;
+              console.log(nX,nY,this.grid[nX][nY].getType());
             }
           }
         }
       }
-      console.log(neighbors);
-      return neighbors;
+    }
+    console.log(neighbors);
+    return neighbors;
   }
 
   isPlayable(animals : Record<string, number>) : boolean {

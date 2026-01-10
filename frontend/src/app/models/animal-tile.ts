@@ -12,6 +12,11 @@ export class BearTile extends AnimalTile {
   constructor(x:number, y: number) {
     super('bear', '/bear.svg', x, y);
   }
+
+  public override clone(): Tile {
+    const t = new BearTile(this.x, this.y);
+    return t;
+  }
 }
 
 export class FoxTile extends AnimalTile {
@@ -19,12 +24,22 @@ export class FoxTile extends AnimalTile {
   constructor(x:number, y: number) {
     super('fox', '/fox.svg', x, y);
   }
+
+  public override clone(): Tile {
+    const t = new FoxTile(this.x, this.y);
+    return t;
+  }
 }
 
 export class FishTile extends AnimalTile {
 
   constructor(x:number, y: number) {
     super('fish', '/fish.svg', x, y);
+  }
+
+  public override clone(): Tile {
+    const t = new FishTile(this.x, this.y);
+    return t;
   }
 }
 

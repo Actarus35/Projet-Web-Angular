@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { KeyValuePipe, CommonModule } from '@angular/common';
 
 import { GameService } from '../../services/game-service';
@@ -10,19 +10,19 @@ import { GameService } from '../../services/game-service';
 })
 export class Toolbox {
 
-  animals : Record<string, number> = {};
+  animals = signal<Record<string, number>>({});
 
-  constructor(private gameService : GameService) {}
-
-  ngOnInit(): void {
-    const t = this.gameService.toolbox();
-    if (t) {
-      this.animals = t.getAnimals();
-    }  
+  constructor(private gameService : GameService) {
+    effect(() => {
+      const t = this.gameService.toolbox();
+      if (t) {
+        this.animals.set({...t.getAnimals()});
+      }
+    });
   }
 
   onClick(animal: string) : void {
     this.gameService.toolboxClicked.set(animal);
-    console.log(animal);
+    // console.log(animal);
   }
 }

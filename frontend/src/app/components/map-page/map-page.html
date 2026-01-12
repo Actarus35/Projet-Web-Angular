@@ -8,9 +8,17 @@
   <app-toolbox />
   <app-score />
   <app-fin-jeu *ngIf="finJeu().getIsFinished()"/>
-  <button ioUndo>Undo</button>
-  <button ioRedo>Redo</button>
-  <button class="button" type="button" (click)="endGame()">
-    <span>End Game</span>
-  </button>
+  <div class="game-controls">
+    <div class="history-buttons">
+      <button ioUndo>
+        <img [src]="'/undo.png'" />
+      </button>
+      <button ioRedo>
+        <img [src]="'/redo.png'" />
+      </button>
+    </div>
+    <button class="button" type="button" (click)="endGame()">
+      <span>End Game</span>
+    </button>
+  </div>
 </main>

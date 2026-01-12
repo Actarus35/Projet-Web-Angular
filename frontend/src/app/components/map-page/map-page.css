@@ -1,20 +1,75 @@
-.name {
-  position: fixed;
-  top: 10px;
-  right: 50px;
+main {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
 }
 
+/* Nom de la map */
+.name {
+  position: absolute;
+  top: 20px;
+  right: 80px;
+  font-size: 1.8rem;
+}
+
+/* Bloc Player name */
 .playerName {
+  position: absolute;
+  top: 80px;
+  right: 80px;
   display: flex;
   flex-direction: column;
-  position: fixed;
-  top: 100px;
-  right: 50px;
+  gap: 6px;
 }
 
+/* Conteneur global (rappel) */
+.game-controls {
+  position: absolute;
+  bottom: 100px;
+  right: 200px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #e5e5e5;
+}
+
+/* Undo / Redo côte à côte */
+.history-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+/* Boutons Undo / Redo */
+.history-buttons button {
+  width: 50px;
+  height: 50px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 2px solid black;
+  background: #f5f5f5;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Image dans les boutons */
+.history-buttons img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Bouton End Game (rappel harmonisé) */
 .button {
-  position: fixed;
-  bottom: 50px;
-  right: 50px;
-  border: 3px solid black;
+  height: 50px;
+  padding: 8px 16px;
+  border: 2px solid black;
+  border-radius: 6px;
+  background: #f5f5f5;
+  cursor: pointer;
 }

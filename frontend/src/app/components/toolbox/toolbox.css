@@ -8,7 +8,7 @@
   background: #e0dadaa4;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.06);
-  font-family: system-ui, sans-serif;
+  /*font-family: system-ui, sans-serif;*/
   box-shadow: 20px 10px 5px rgb(156, 167, 167);
 }
 
@@ -20,6 +20,7 @@
   padding: 8px;
   border-radius: 10px;
   background: white;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
 }
 
 .item {
@@ -30,7 +31,8 @@
   border-radius: 8px;
   padding: 10px;
   min-width: 96px;       /* largeur min pour chaque couple */
-  box-shadow: 2px 2px 4px rgba(0,0,0,0.04);
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  cursor: pointer;
 }
 
 .item img {
@@ -48,5 +50,5 @@
 
 .item:hover {
   /* scale: 0.9; */
-  opacity: 0.9;
+  opacity: 0.5;
 }

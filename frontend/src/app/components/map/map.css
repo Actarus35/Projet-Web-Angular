@@ -26,6 +26,7 @@
   z-index: calc(var(--x) + var(--y));
   margin-top: calc(-0.325*var(--cell-width));
   clip-path: polygon(50% 0, 100% 43.7%, 100% 56.3%, 50% 100%, 0 56.3%, 0 43.7%, 50% 0);
+  cursor: pointer;
 }
 
 .tile .img {

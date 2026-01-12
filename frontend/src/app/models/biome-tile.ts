@@ -12,6 +12,11 @@ export class PlainTile extends BiomeTile {
   constructor(x:number, y: number) {
     super('plain', '/plain.svg', x, y);
   }
+
+  public override clone(): Tile {
+    const t = new PlainTile(this.x, this.y);
+    return t;
+  }
 }
 
 export class TreeTile extends BiomeTile {
@@ -19,12 +24,22 @@ export class TreeTile extends BiomeTile {
   constructor(x:number, y: number) {
     super('tree', '/tree.svg', x, y);
   }
+
+  public override clone(): Tile {
+    const t = new TreeTile(this.x, this.y);
+    return t;
+  }
 }
 
 export class WaterTile extends BiomeTile {
 
   constructor(x:number, y: number) {
     super('water', '/water.svg', x, y);
+  }
+
+  public override clone(): Tile {
+    const t = new WaterTile(this.x, this.y);
+    return t;
   }
 }
 

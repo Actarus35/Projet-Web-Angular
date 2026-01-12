@@ -1,7 +1,7 @@
 <div class="toolbox-container">
     <h3>ToolBox</h3>
     <div class="row">
-      @for (entree of (animals | keyvalue); track entree.key) {
+      @for (entree of (animals() | keyvalue); track entree.key) {
         <div class="item" (click)="onClick(entree.key)">
           <img [src]="'/' + entree.key + '.svg'" alt="{{ entree.key }}" />
           <span>{{ entree.value }}</span>

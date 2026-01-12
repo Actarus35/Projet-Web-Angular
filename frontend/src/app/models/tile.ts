@@ -1,4 +1,4 @@
-export abstract class Tile {
+export class Tile {
 
   protected type: string;
   protected img: string;
@@ -28,19 +28,35 @@ export abstract class Tile {
     return this.y;
   }
 
+  public clone(): Tile {
+    throw new Error("clone is not implemented");
+  }
+
   public setType(type: string) : void {
     this.type = type;
     switch(type) {
       case "bear":
         this.img = "/bear.svg";
         break;
-      
+
       case "fox":
         this.img = "/fox.svg";
         break;
-      
+
       case "fish":
         this.img = "/fish.svg"
+        break;
+
+      case "plain":
+        this.img = "/plain.svg";
+        break;
+
+      case "tree":
+        this.img = "/tree.svg";
+        break;
+
+      case "water":
+        this.img = "/water.svg";
         break;
 
       default :
@@ -55,11 +71,11 @@ export abstract class Tile {
       case "plain":
         res = type != "fish";
         break;
-      
+
       case "tree":
         res = type != "fish";
         break;
-      
+
       case "water":
         res = type == "fish";
         break;

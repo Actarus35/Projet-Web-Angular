@@ -1,10 +1,11 @@
 <div class="map-container">
   <div class="map">
-    @for (row of grid; track row; let y = $index) { <!-- Pour chaque ligne de la grille -->
+    @for (row of grid(); track row; let y = $index) { <!-- Pour chaque ligne de la grille -->
       <div class="row">
         @for (tile of row; track tile; let x = $index) { <!-- Pour chaque tuile de la ligne -->
           <div class="tile"
-                (click)="onTileClick(tile)"
+                ioClick
+                (clickBinder)="onTileBinder($event, tile)"
                 [style.--x]="tile.getX()"
                 [style.--y]="tile.getY()"><!-- Récupération des coordonnées et test avec ontileClick -->
             <img class="img" [src]="tile.getImage()" alt="tile"/> <!-- Affichage de l'image attendue -->

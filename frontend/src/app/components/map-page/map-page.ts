@@ -7,10 +7,11 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { FinJeuModel } from '../../models/fin-jeu';
 import { FinJeu } from '../fin-jeu/fin-jeu';
+import { InteractoModule } from 'interacto-angular';
 
 @Component({
   selector: 'app-map-page',
-  imports: [CommonModule, FormsModule, MapComponent, Toolbox, Score, FinJeu],
+  imports: [CommonModule, FormsModule, MapComponent, Toolbox, Score, FinJeu, InteractoModule],
   templateUrl: './map-page.html',
   styleUrl: './map-page.css'
 })

@@ -35,12 +35,15 @@
 /* Bloc des radios */
 .map-box {
   width: 300px;
+  max-height: 130px;
   border: 2px solid var(--ink);
   border-radius: 6px;
   padding: 14px 16px 10px;
   margin: 8px 0 10px;
   background: #fff;
   box-shadow: 0 1px 0 rgba(0,0,0,.06);
+  overflow-y: scroll;
+  scroll-behavior: smooth;
 }
 
 /* Chaque bouton "map" ressemble à ton ancien label */

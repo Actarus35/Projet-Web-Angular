@@ -85,9 +85,9 @@ export class PlaceAnimal extends UndoableCommand {
     this.gameService.toolbox.set(newToolBox);
     this.gameService.map.set(newMap);
     this.gameService.score.set(newScore);
-
-    this.gameService.mapClicked.set(null);
-    this.gameService.toolboxClicked.set(null);
+    
+    // Sert si on veut obliger le joueur de repasser par la toolbox entre chaque animal placé
+    //this.gameService.toolboxClicked.set(null);
 
   }
 

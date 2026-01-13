@@ -3,7 +3,7 @@ import { MapModel, MapNameDTO } from '../models/map';
 import { RestService } from './rest-service';
 import { ToolboxModel } from '../models/toolbox';
 import { ScoreModel } from '../models/score';
-import { Tile } from '../models/tile';
+//import { Tile } from '../models/tile';
 import { firstValueFrom, Observable } from 'rxjs';
 import { mapDtoToModel, mapModelToCreateDto } from '../utils/mapper';
 import { FinJeuModel } from '../models/fin-jeu';
@@ -27,9 +27,8 @@ export class GameService {
   score = signal<ScoreModel> (new ScoreModel);
   finJeu = signal<FinJeuModel> (new FinJeuModel);
 
-  // Signaux qui récupèrent les valeurs associées aux clicks
+  // Signal qui récupère la valeur associée à un clic
   toolboxClicked = signal<string | null>(null);
-  mapClicked = signal<Tile | null>(null);
 
   // Signal qui récupère l'identifiant de la map courante
   currentId = signal<number | null>(null);

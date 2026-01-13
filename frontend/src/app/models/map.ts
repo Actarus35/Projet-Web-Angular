@@ -72,35 +72,21 @@ export class MapModel {
     let y : number = tile.getY();
     let nX : number;
     let nY : number;
-    // Si le nouveau type de la tile est bear, on récupère les voisins dans un rayon de 2 tiles
-    if(typeTool == 'bear'){
-      for(let i = -2; i<=2; i++){
-        for(let j = -2; j<=2; j++){
+    let radius : number = typeTool == 'bear' ? 2 : 1;   // Si la tile est un ours, on regarde les voisins sur un rayon de 2 tiles, sinon c'est un rayon de 1
+
+    for(let i = -radius; i<=radius; i++){
+        for(let j = -radius; j<=radius; j++){
           if(!(i == 0 && j == 0)){
             nX = x + i;
             nY = y + j;
-            if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
-              neighbors[this.grid[nY][nX].getType()] += 1;
+            if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){   // On vérifie que la tile est bien dans les limites du plateau
+              neighbors[this.grid[nX][nY].getType()] += 1;
               console.log(nX,nY,this.grid[nX][nY].getType());
             }
           }
         }
       }
-      // Sinon, on les récupère dans un rayon d'une tile
-    }else{
-      for(let i = -1; i<=1; i++){
-        for(let j = -1; j<=1; j++){
-          if(!(i == 0 && j == 0)){
-            nX = x + i;
-            nY = y + j;
-            if(nX >= 0 && nX <= 7 && nY >= 0 && nY <= 7){
-              neighbors[this.grid[nY][nX].getType()] += 1;
-              console.log(nX,nY,this.grid[nX][nY].getType());
-            }
-          }
-        }
-      }
-    }
+
     console.log(neighbors);
     return neighbors;
   }

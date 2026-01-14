@@ -13,7 +13,6 @@
   color: var(--ink);
 }
 
-/* Conteneur du menu centré */
 .menu-container {
   display: flex;
   flex-direction: column;
@@ -22,7 +21,6 @@
   margin-top: 200px;
 }
 
-/* Contenu principal */
 .content {
   max-width: 680px;
 }
@@ -32,21 +30,19 @@
   margin-bottom: 8px;
 }
 
-/* Bloc des radios */
 .map-box {
   width: 300px;
-  max-height: 130px;
+  max-height: 250px;
   border: 2px solid var(--ink);
   border-radius: 6px;
   padding: 14px 16px 10px;
   margin: 8px 0 10px;
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 1px 0 rgba(0,0,0,.06);
   overflow-y: scroll;
   scroll-behavior: smooth;
 }
 
-/* Chaque bouton "map" ressemble à ton ancien label */
 .map-item {
   display: flex;
   align-items: center;
@@ -60,25 +56,36 @@
   text-align: left;
 }
 
-/* Pseudo-radio à droite */
-.map-item::after {
-  content: "";
-  margin-left: auto;
+.map-label {
+  flex: 1;
+  width: 90%;
+}
+
+.pseudo-radio {
   width: 16px;
   height: 16px;
   border: 2px solid var(--ink);
   border-radius: 50%;
   box-sizing: border-box;
   display: inline-block;
-  /* état "non coché" => rond vide */
 }
 
-/* État actif (équivalent à :checked) */
-.map-item--active::after {
+.trash {
+  height: 16px;
+  width: 16px;
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.trash:hover {
+  background-color: #e5e5e5;
+}
+
+.map-item--active .pseudo-radio {
   background: var(--ink);
 }
 
-/* Focus clavier sur le bouton */
 .map-item:focus-visible {
   outline: 2px dashed var(--focus);
   outline-offset: 2px;
@@ -90,7 +97,6 @@
   margin: 6px 0 28px;
 }
 
-/* Champ nom du joueur */
 .field {
   display: grid;
   gap: 6px;
@@ -110,4 +116,63 @@
 
 .field input[type="text"]:focus {
   border-bottom-color: var(--focus);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4); /* assombrit */
+  backdrop-filter: blur(6px);     /* 🔥 flou */
+  -webkit-backdrop-filter: blur(6px); /* Safari */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000;
+}
+
+.popup {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 320px;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  animation: popup-in 0.2s ease-out;
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.popup input {
+  width: 90%;
+  margin: 1rem 0;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.actions .cancel {
+  background: #ddd;
 }

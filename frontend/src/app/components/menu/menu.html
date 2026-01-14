@@ -3,11 +3,15 @@
     <p class="section-label">Select a map to play with:</p>
 
     <div class="map-box" role="group" aria-labelledby="map-group-label">
-      <button class="map-item" type="buttonn" (click)="genRandomMap()">
-        <span>Generate a random map</span>
+      <button class="map-item" type="button" (click)="openPopup()">
+        <span class="map-label">Generate a random map</span>
+        <span class="pseudo-radio"></span>
+        <div class="trash"></div>
       </button>
       <button class="map-item" type="button" *ngFor="let m of maps" (click)="genExistingMap(m)">
-        <span>Play with '{{ m.name }}'</span>
+        <span class="map-label">Play with '{{ m.name }}'</span>
+        <span class="pseudo-radio"></span>
+        <img class="trash" [src]="'/trash.png'" (click)="$event.stopPropagation(); delMap(m)"/>
       </button>
     </div>
 
@@ -18,4 +22,27 @@
       <input id="player-name" type="text" [(ngModel)]="playerName" (ngModelChange)="onPlayerNameChange($event)"/>
     </div>
   </section>
+</div>
+
+<div class="overlay" *ngIf="showPopup" (click)="closePopup()">
+  <div class="popup" (click)="$event.stopPropagation()">
+    <h2>Create a new map</h2>
+
+    <form (ngSubmit)="confirmCreate()">
+      <input
+        type="text"
+        placeholder="Map name"
+        [(ngModel)]="newMapName"
+        name="mapName"
+        maxlength="20"
+        autofocus
+        required
+      />
+
+      <div class="actions">
+        <button type="button" class="cancel" (click)="closePopup()">Cancel</button>
+        <button type="submit">Create</button>
+      </div>
+    </form>
+  </div>
 </div>

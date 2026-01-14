@@ -38,7 +38,6 @@ export class RestService {
   }
 
   private handleError(err: HttpErrorResponse) {
-    // Tu peux logger côté Sentry etc.
     const msg = err.error?.message || err.statusText || 'HTTP error';
     return throwError(() => new Error(msg));
   }

@@ -92,7 +92,7 @@ export class PlaceAnimal extends UndoableCommand {
   }
 
   undo() {
-    console.log("undo");
+    // console.log("undo");
     if (!this.memento) return;
 
     // Restore grid
@@ -118,7 +118,7 @@ export class PlaceAnimal extends UndoableCommand {
   }
 
   redo() {
-    console.log("redo");
+    // console.log("redo");
     this.execution();
   }
 }

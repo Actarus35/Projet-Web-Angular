@@ -16,6 +16,8 @@ export class Menu {
   maps: MapNameDTO[] = [];
   isLoading = false;
   playerName = '';
+  showPopup = false;
+  newMapName = '';
 
   constructor(private gameService: GameService, private router: Router) {}
 
@@ -32,15 +34,36 @@ export class Menu {
     this.gameService.player.set(name);
   }
 
-  async genRandomMap() {
-    if (this.isLoading) return;
+  openPopup() {
+    this.newMapName = '';
+    this.showPopup = true;
+  }
+
+  closePopup() {
+    this.showPopup = false;
+  }
+
+  async confirmCreate() {
+    if (!this.newMapName.trim()) return;
+
+    this.showPopup = false;
     this.isLoading = true;
 
-    await this.gameService.createAndSaveMap(`map${this.maps.length}`);
+    await this.gameService.createAndSaveMap(this.newMapName.trim());
 
     this.router.navigate([`/map/${this.gameService.currentId()}`]);
     this.isLoading = false;
   }
+
+  // async genRandomMap(name: string) {
+  //   if (this.isLoading) return;
+  //   this.isLoading = true;
+  //
+  //   await this.gameService.createAndSaveMap(name);
+  //
+  //   this.router.navigate([`/map/${this.gameService.currentId()}`]);
+  //   this.isLoading = false;
+  // }
 
   async genExistingMap(map : MapNameDTO) {
     if (this.isLoading) return;
@@ -50,6 +73,14 @@ export class Menu {
 
     this.router.navigate([`/map/${this.gameService.currentId()}`]);
     this.isLoading = false;
+  }
+
+  async delMap(map : MapNameDTO) {
+    if (this.isLoading) return;
+
+    await this.gameService.delExistingMap(map.id);
+
+    this.maps = this.maps.filter(m => m.id !== map.id);
   }
 
 }

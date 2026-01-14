@@ -1,8 +1,8 @@
 <div class="map-container">
   <div class="map">
-    @for (row of grid(); track row; let y = $index) { <!-- Pour chaque ligne de la grille -->
+    @for (row of grid(); track y; let y = $index) { <!-- Pour chaque ligne de la grille -->
       <div class="row">
-        @for (tile of row; track tile; let x = $index) { <!-- Pour chaque tuile de la ligne -->
+        @for (tile of row; track tile.getX() + '-' + tile.getY(); let x = $index) { <!-- Pour chaque tuile de la ligne -->
           <div class="tile"
                 ioClick
                 (clickBinder)="onTileBinder($event, tile)"

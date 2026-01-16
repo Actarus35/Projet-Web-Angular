@@ -6,8 +6,10 @@ import { ToolboxModel } from "../models/toolbox";
 import { ScoreModel } from "../models/score";
 import { TileFactory } from "./tile-factory";
 
+/**
+ * Classe permettant de placer des animaux sur la map à travers des commandes annulable afin de pouvoir impllémenter les undo/redo
+ */
 export class PlaceAnimal extends UndoableCommand {
-
 
   private memento: {
     toolbox: Record<string, number>,
@@ -25,7 +27,9 @@ export class PlaceAnimal extends UndoableCommand {
     this.tile = tile;
   }
 
-
+  /**
+   * Création du memento se rappelant des différentes configurations de la map pour pouvoir les recréer
+   */
   protected override createMemento() {
     const toolbox = structuredClone(this.gameService.toolbox().animals());
 
@@ -36,7 +40,9 @@ export class PlaceAnimal extends UndoableCommand {
     this.memento = { toolbox, grid, score }
   }
 
-
+  /**
+   * Exécution de la commande Place Animal
+   */
   protected execution() {
     const oldToolBox = this.gameService.toolbox();
     const oldMap = this.gameService.map()!;
@@ -73,7 +79,7 @@ export class PlaceAnimal extends UndoableCommand {
     const neighbors = newMap.getNeighbors(this.typeTile, newMap.grid[x][y]);
     const previousTurn = newScore.getTurn();
 
-    newScore.updateScore(this.typeTile, neighbors, 1);
+    newScore.updateScore(this.typeTile, neighbors);
 
     const t = newScore.getTurn() - previousTurn;
 
@@ -85,30 +91,32 @@ export class PlaceAnimal extends UndoableCommand {
     this.gameService.toolbox.set(newToolBox);
     this.gameService.map.set(newMap);
     this.gameService.score.set(newScore);
-    
+
     // Sert si on veut obliger le joueur de repasser par la toolbox entre chaque animal placé
     //this.gameService.toolboxClicked.set(null);
 
   }
 
+  /**
+   * Fonction gérant le retour en arrière suite à la commande lançant execute
+   */
   undo() {
-    // console.log("undo");
     if (!this.memento) return;
 
-    // Restore grid
+    // Restoration de la grille
     const newMap = new MapModel();
     newMap.grid = this.memento.grid.map((row, y) =>
       row.map((type, x) => {
         const t = TileFactory.fromType(type, x, y);
-        return t; // tu peux garder la même instance si tu veux, ou recréer une Tile
+        return t;
       })
     );
 
-    // Restore toolbox
+    // Restoration de la toolbox
     const newToolBox = this.gameService.toolbox();
     newToolBox.animals.set(structuredClone(this.memento.toolbox));
 
-    // Restore score
+    // Restoration du score
     const newScore = this.gameService.score();
     Object.assign(newScore, structuredClone(this.memento.score));
 
@@ -117,8 +125,10 @@ export class PlaceAnimal extends UndoableCommand {
     this.gameService.score.set(newScore);
   }
 
+  /**
+   * Fonction permettant de refaire une commande qui a été annulée par undo
+   */
   redo() {
-    // console.log("redo");
     this.execution();
   }
 }

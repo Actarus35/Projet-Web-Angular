@@ -31,7 +31,6 @@
   border-radius: 50%; 
   --degree: calc(var(--progress) * 360deg);
   background: conic-gradient(rgb(177, 175, 175) var(--degree), #e0dadaaa var(--degree));
-
 }
 
 h2 {

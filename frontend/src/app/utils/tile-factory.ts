@@ -2,6 +2,9 @@ import { Tile } from '../models/tile';
 import { BearTile, FoxTile, FishTile } from '../models/animal-tile';
 import { PlainTile, TreeTile, WaterTile } from '../models/biome-tile';
 
+/**
+ * Factory permettant de créer une instance d'une Tile en fonction de son type et de ses coordonnées
+ */
 export class TileFactory {
 
   static fromType(type: string, x: number, y: number): Tile {

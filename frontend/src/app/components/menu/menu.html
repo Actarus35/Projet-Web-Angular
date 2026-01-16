@@ -8,41 +8,52 @@
         <span class="pseudo-radio"></span>
         <div class="trash"></div>
       </button>
-      <button class="map-item" type="button" *ngFor="let m of maps" (click)="genExistingMap(m)">
-        <span class="map-label">Play with '{{ m.name }}'</span>
-        <span class="pseudo-radio"></span>
-        <img class="trash" [src]="'/trash.png'" (click)="$event.stopPropagation(); delMap(m)"/>
-      </button>
+
+      @for (m of maps; track $index) {
+        <button class="map-item" type="button" (click)="genExistingMap(m)">
+          <span class="map-label">Play with '{{ m.name }}'</span>
+          <span class="pseudo-radio"></span>
+          <img class="trash" [src]="'/trash.png'" (click)="$event.stopPropagation(); delMap(m)"/>
+        </button>
+      }
     </div>
 
     <p class="hint">Click on a map item to launch the game with.</p>
 
     <div class="field">
       <label for="player-name">Player name</label>
-      <input id="player-name" type="text" [(ngModel)]="playerName" (ngModelChange)="onPlayerNameChange($event)"/>
+      <input
+        id="player-name"
+        type="text"
+        [(ngModel)]="playerName"
+        (ngModelChange)="onPlayerNameChange($event)"
+        maxlength="100"
+      />
     </div>
   </section>
 </div>
 
-<div class="overlay" *ngIf="showPopup" (click)="closePopup()">
-  <div class="popup" (click)="$event.stopPropagation()">
-    <h2>Create a new map</h2>
+@if (showPopup) {
+  <div class="overlay" (click)="closePopup()">
+    <div class="popup" (click)="$event.stopPropagation()">
+      <h2>Create a new map</h2>
 
-    <form (ngSubmit)="confirmCreate()">
-      <input
-        type="text"
-        placeholder="Map name"
-        [(ngModel)]="newMapName"
-        name="mapName"
-        maxlength="20"
-        autofocus
-        required
-      />
+      <form (ngSubmit)="confirmCreate()">
+        <input
+          type="text"
+          placeholder="Map name"
+          [(ngModel)]="newMapName"
+          name="mapName"
+          maxlength="20"
+          autofocus
+          required
+        />
 
-      <div class="actions">
-        <button type="button" class="cancel" (click)="closePopup()">Cancel</button>
-        <button type="submit">Create</button>
-      </div>
-    </form>
+        <div class="actions">
+          <button type="button" class="cancel" (click)="closePopup()">Cancel</button>
+          <button type="submit">Create</button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
+}

@@ -1,3 +1,8 @@
+
+/**
+ * Modèle définissant la fin de jeu
+ */
+
 export class FinJeuModel {
     isFinished : boolean = false;
 

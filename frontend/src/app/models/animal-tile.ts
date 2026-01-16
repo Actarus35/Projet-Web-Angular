@@ -1,5 +1,9 @@
 import { Tile } from "./tile";
 
+/**
+ * Modèles définissant les différents types de tuiles animales existants
+ */
+
 export abstract class AnimalTile extends Tile {
 
   constructor(type: string, img: string, x: number, y: number) {

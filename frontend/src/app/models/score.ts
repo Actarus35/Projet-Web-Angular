@@ -1,3 +1,7 @@
+/**
+ * Modèle définissant un score
+ */
+
 export class ScoreModel {
     turn = 1;
     points = 0;
@@ -24,18 +28,18 @@ export class ScoreModel {
         this.nextTurn = false;
     }
 
-    updateScore(type: string, neighbors: Record<string, number>, n: number) : void {
+    updateScore(type: string, neighbors: Record<string, number>) : void {
         switch(type) {
             case "bear" : 
-                this.points += n * 6 + neighbors["tree"] * 4 + neighbors["fish"] * 7 - neighbors["fox"] * 2 - neighbors["bear"] * 5;
+                this.points += 6 + neighbors["tree"] * 4 + neighbors["fish"] * 7 - neighbors["fox"] * 2 - neighbors["bear"] * 5;
                 break;
             
             case "fox" : 
-                this.points += n * 5 + neighbors["plain"] * 7 - neighbors["fox"] * 2;
+                this.points += 5 + neighbors["plain"] * 7 - neighbors["fox"] * 2;
                 break;
             
             case "fish" : 
-                this.points += n * 8 + neighbors["water"] * 5 - neighbors["fish"] * 2;
+                this.points += 8 + neighbors["water"] * 5 - neighbors["fish"] * 2;
                 break;
             
             default : 

@@ -2,6 +2,9 @@ import { PlainTile, TreeTile, WaterTile } from "../models/biome-tile";
 import { MapCreateDTO, MapDTO, MapModel } from "../models/map";
 import { Tile } from "../models/tile";
 
+/**
+ * Fonction permettant de convertir un MapDTO en MapModel pour les données arrivant du backend
+ */
 export function mapDtoToModel(dto: MapDTO): MapModel {
   const map = new MapModel();
   map.setName(dto.name);
@@ -27,6 +30,9 @@ export function mapDtoToModel(dto: MapDTO): MapModel {
   return map;
 }
 
+/**
+ * Fonction permettant de convertir un MapModel en MapCreateDTO pour envoyer des données au backend afin de créer une map
+ */
 export function mapModelToCreateDto(model: MapModel): MapCreateDTO {
   const tiles = model.grid.flat().map(tile => ({
     x: tile.getX(),

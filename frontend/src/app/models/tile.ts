@@ -1,3 +1,7 @@
+/**
+ * Modèle définissant une tuile
+ */
+
 export class Tile {
 
   protected type: string;

@@ -7,7 +7,7 @@
                 ioClick
                 (clickBinder)="onTileBinder($event, tile)"
                 [style.--x]="tile.getX()"
-                [style.--y]="tile.getY()"><!-- Récupération des coordonnées et test avec ontileClick -->
+                [style.--y]="tile.getY()"> <!-- Récupération des coordonnées et test avec ontileClick -->
             <img class="img" [src]="tile.getImage()" alt="tile"/> <!-- Affichage de l'image attendue -->
           </div>
         }

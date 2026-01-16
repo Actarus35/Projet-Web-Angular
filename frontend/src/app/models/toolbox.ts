@@ -1,5 +1,9 @@
 import { signal } from "@angular/core";
 
+/**
+ * Modèle définissant une toolbox
+ */
+
 export class ToolboxModel {
   animals  = signal<Record<string, number>>({
     "bear" : 1,
@@ -7,35 +11,19 @@ export class ToolboxModel {
     "fish" : 0
   });
 
-  getAnimals() {
+  getAnimals() : Record<string, number> {
     return this.animals();
   }
 
-  getNbAnimals(){
+  getNbAnimals() : number {
     return this.animals()["bear"] + this.animals()["fox"] + this.animals()["fish"];
   }
 
+  // Met à jour la toolbox grâce au type de l'animal et à n (le nombre d'animaux à ajouter/enlever)
   updateStock(type: string, n: number) : void {
     this.animals.update(old => ({
       ...old,
       [type]: old[type] + n
       }));
   }
-  //   switch(type) {
-  //     case "bear" :
-  //       this.animals()["bear"] += n;
-  //       break;
-  //
-  //     case "fox" :
-  //       this.animals()["fox"] += n;
-  //       break;
-  //
-  //     case "fish" :
-  //       this.animals()["fish"] += n;
-  //       break;
-  //
-  //     default :
-  //       break;
-  //   }
-  // }
 }
